@@ -16,3 +16,12 @@ export function YouTubeIcon() {
     </svg>
   );
 }
+
+/* Line icons for the prompt actions. `filled` is used for the active state. */
+const Line = ({ children, filled }) => (
+  <svg className="act-icon" viewBox="0 0 24 24" aria-hidden="true" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{children}</svg>
+);
+export const HeartIcon = p => <Line {...p}><path d="M12 20s-7.5-4.6-9.2-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.2 11C19.500 15.400 12 20 12 20Z" /></Line>;
+export const BookmarkIcon = p => <Line {...p}><path d="M6 4h12v16l-6-4.500L6 20Z" /></Line>;
+export const ShareIcon = p => <Line {...p}><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v7h14v-7" /></Line>;
+export const SearchIcon = p => <Line {...p}><circle cx="11" cy="11" r="6.500" /><path d="m16 16 4.500 4.500" /></Line>;

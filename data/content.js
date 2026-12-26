@@ -16,7 +16,7 @@ export const SITE = {
   dm: "https://ig.me/m/crawlwithindrajit", // opens an Instagram DM
   youtube: "https://www.youtube.com/@indrajitpal02",
   youtubeName: "Indrajit Pal",
-  youtubeChannelId: "UCBU4Wvjy9xXRbDBxWWR-I2w", // latest videos are pulled from YouTube on every deploy
+  youtubeChannelId: "UCBU4Wvjy9xXRbDBxWWR-I2w", // latest videos are pulled from YouTube every hour
   googleVerification: "qk_z3i3lw-ght1tn-V_4z3EIq2v1vC_8qscRFaMpXO4", // Google Search Console (HTML tag method)
   owner: "Indrajit",          // name shown on About + policy pages (use your legal name before selling)
   contactEmail: "",           // public email for customers — shown on Contact + policy pages when filled

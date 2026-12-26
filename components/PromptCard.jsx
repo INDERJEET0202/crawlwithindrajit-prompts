@@ -2,9 +2,15 @@ import Link from "next/link";
 import { asset, promptPath } from "@/lib/site";
 import { SITE } from "@/data/content";
 
-export default function PromptCard({ prompt: p, index = 0 }) {
+/** `onOpen` (optional): opens the quick pop-up on a normal click. Without it, the card is a plain link. */
+export default function PromptCard({ prompt: p, index = 0, onOpen }) {
+  const click = onOpen && (e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // let people open the full page in a new tab
+    e.preventDefault();
+    onOpen(p.slug);
+  });
   return (
-    <Link className="card" href={promptPath(p)} data-cat={p.category} style={{ animationDelay: `${index * 60}ms` }}>
+    <Link className="card" href={promptPath(p)} data-cat={p.category} onClick={click} style={{ animationDelay: `${index * 60}ms` }}>
       <div className="card-media">
         <img src={asset(p.cover)} alt={p.images?.[0]?.alt || p.title} loading="lazy" width="800" height="500" />
         <span className="badge">{p.category}</span>

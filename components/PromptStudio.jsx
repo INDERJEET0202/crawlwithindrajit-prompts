@@ -2,9 +2,10 @@
 import { useMemo, useState } from "react";
 import { defaults, render } from "@/lib/prompt-template";
 import { copyText, showToast } from "@/lib/clipboard";
+import { Reactions, AiButtons } from "./PromptActions";
 
 /** "Customize your prompt" + the prompt box + Copy / Share / Download buttons. */
-export default function PromptStudio({ template, fields = [], downloads = [] }) {
+export default function PromptStudio({ slug, title, needsPhotos, template, fields = [], downloads = [] }) {
   const [values, setValues] = useState(() => defaults(fields));
   const [flash, setFlash] = useState(0);
   const [copiedBtn, setCopiedBtn] = useState(null);
@@ -26,14 +27,9 @@ export default function PromptStudio({ template, fields = [], downloads = [] }) 
     showToast("Prompt copied");
   };
 
-  const share = async () => {
-    const url = location.origin + location.pathname;
-    if (navigator.share) { try { await navigator.share({ title: document.title, url }); } catch {} }
-    else { await copyText(url); showToast("Link copied"); }
-  };
-
   return (
     <div className="feature-body">
+      <Reactions slug={slug} title={title} />
       {fields.length > 0 && (
         <div className="builder">
           <div className="builder-head">
@@ -85,7 +81,7 @@ export default function PromptStudio({ template, fields = [], downloads = [] }) 
       </div>
       <div className="feature-actions">
         <button className="btn btn-primary" type="button" onClick={() => copy("main")}>{copiedBtn === "main" ? "Copied ✓" : "Copy full prompt"}</button>
-        <button className="btn btn-ghost" type="button" onClick={share}>Share</button>
+        <AiButtons text={text} needsPhotos={needsPhotos} />
         {downloads.map(d => (
           <a key={d.src} className="btn btn-ghost" href={d.src} download={d.download}>⬇ {d.label}</a>
         ))}

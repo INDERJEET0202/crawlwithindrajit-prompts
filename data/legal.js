@@ -5,7 +5,7 @@
    in content.js — payment providers like Razorpay check these pages.
    ===================================================================== */
 
-export const UPDATED = "2026-11-21";
+export const UPDATED = "2026-12-26";
 
 export function legalPages(SITE) {
   const ig = "@" + SITE.handle;
@@ -30,6 +30,8 @@ export function legalPages(SITE) {
           "Server logs: our host, Vercel, keeps short-term technical logs (such as IP address and browser) to deliver the site and protect it from abuse.",
           "Messages: if you contact us by Instagram DM or email, we receive what you send and use it only to reply.",
           "Prompt customizer and copy button: everything you type in “Customize your prompt” stays in your browser. It is never sent to us.",
+          "Likes and saved prompts: these are stored only in your browser, on that device. Clearing your browser data removes them.",
+          "ChatGPT and Gemini buttons: these copy the prompt and open that service in a new tab. What you upload there is covered by that service's own privacy policy.",
         ]},
         { h: "Third-party services on this site", p: [
           "Instagram (Meta): prompt pages embed Instagram reels. When a reel loads, Instagram may collect data under Meta's privacy policy.",
