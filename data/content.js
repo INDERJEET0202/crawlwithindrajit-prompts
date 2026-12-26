@@ -100,16 +100,16 @@ export const HERO_RIDES = [
 export const PROMPTS = [
   {
     slug: "bike-guardian-transformation",
-    title: "Your Bike Wakes Up: Guardian Robot Transformation",
-    seoTitle: "Bike to Robot AI Video Prompt: Your Bike Wakes Up (Free)",
-    description: "Free AI video prompt that turns your own bike into a guardian robot. It stands up, hands you your helmet and folds back into your bike. Easy to customize.",
-    keywords: ["bike transformation AI prompt", "bike to robot AI video", "bike robot reel prompt", "AI video prompt bike", "motorcycle robot AI video", "AI bike reel"],
+    title: "Your Bike Wakes Up: Street Blackout",
+    seoTitle: "Bike to Robot AI Video Prompt: Street Blackout (Free)",
+    description: "Free AI video prompt: the lights on your street go out, your bike rises as a robot and brings the power back. Full shot list, sound design, easy to customize.",
+    keywords: ["bike transformation AI prompt", "bike to robot AI video", "bike robot reel prompt", "AI video prompt bike", "motorcycle robot AI video", "phonk bike reel AI"],
     published: "2026-12-26",
     category: "Video",
     price: "Free",
-    summary: "Upload photos of your bike. It wakes up in the parking spot, unfolds into a guardian robot, hands you your helmet and folds back into your exact bike.",
+    summary: "The lights on your own street die one by one. Your bike wakes in the dark, rises as a robot and hits the road so hard the power comes back.",
     tools: ["Gemini", "Kling"],
-    output: "1 video · 9:16",
+    output: "1 video · 9:16 · up to 15 sec",
     cover: "assets/images/prompts/bike-guardian-transformation/cover.jpg",
     ogImage: "assets/images/prompts/bike-guardian-transformation/og.jpg",
     reel: "",
@@ -120,86 +120,100 @@ export const PROMPTS = [
       { src: "assets/images/prompts/bike-guardian-transformation/cover.jpg", caption: "My Pulsar N160 · real photo", alt: "Side view of a black Bajaj Pulsar N160, the real bike used as the starting photo for the robot transformation video" },
     ],
     inputsTitle: "What to upload",
-    inputsText: "Three clear photos of your bike. The robot is built from these, so the more detail they show, the more it looks like yours.",
+    inputsText: "Three photos of your bike and one of your street at night. The bike photos build the robot, and the street photo makes it happen where you live.",
     inputs: [
       { src: "assets/images/prompts/bike-guardian-transformation/input-side.jpg", label: "Side", tip: "The whole bike in daylight. The most important one." },
       { src: "assets/images/prompts/bike-guardian-transformation/input-front.jpg", label: "Front", tip: "Headlight on, so the robot's eyes match it." },
       { src: "assets/images/prompts/bike-guardian-transformation/input-rear.jpg", label: "Rear", tip: "Tail light, seat and exhaust." },
+      { src: "assets/images/prompts/bike-guardian-transformation/input-street.jpg", label: "Street", tip: "Your street at night, lights on. Keep house numbers out." },
     ],
     fields: [
       { key: "model", label: "Make & model (optional)", type: "text", default: "", placeholder: "e.g. Bajaj Pulsar N160" },
-      { key: "place", label: "Where it happens", type: "select", default: "an empty basement parking lot with flickering tube lights", options: [
-        { value: "an empty basement parking lot with flickering tube lights", label: "Basement parking" },
-        { value: "a narrow Indian lane just after rain, with puddles and shop signs glowing", label: "Rainy lane at night" },
-        { value: "a roadside chai stall at dawn, with steam and soft mist", label: "Chai stall at dawn" },
-        { value: "a mountain viewpoint at sunset with clouds below", label: "Mountain viewpoint" },
+      { key: "street", label: "Where it happens", type: "select", default: "My own street, exactly as in the attached street photo: same houses, walls, wires, poles and road surface. Show it at night.", options: [
+        { value: "My own street, exactly as in the attached street photo: same houses, walls, wires, poles and road surface. Show it at night.", label: "My street (upload a photo)" },
+        { value: "A narrow Indian residential lane at night, with parked scooters, hanging wires, closed shutters and a wet road.", label: "Indian lane (no photo needed)" },
+        { value: "An empty service road under a city flyover at night, with concrete pillars and a row of tall street lights.", label: "Under a flyover (no photo needed)" },
       ]},
-      { key: "line", label: "What the robot says", type: "text", default: "You're late. Let's ride.", placeholder: "Keep it under 6 words" },
+      { key: "line", label: "What the robot says", type: "text", default: "This street is mine.", placeholder: "Keep it under 6 words" },
       { key: "voice", label: "Language", type: "select", default: "English", options: [
         { value: "English", label: "English" }, { value: "Hindi", label: "Hindi" }, { value: "Bengali", label: "Bengali" },
       ]},
-      { key: "mood", label: "Robot's mood", type: "select", default: "calm and loyal, like an old friend", options: [
-        { value: "calm and loyal, like an old friend", label: "Loyal friend" },
-        { value: "proud and heroic", label: "Heroic" },
-        { value: "playful and a little cheeky", label: "Playful" },
+      { key: "mood", label: "Robot's mood", type: "select", default: "furious but controlled, like it is holding back", options: [
+        { value: "furious but controlled, like it is holding back", label: "Furious" },
+        { value: "ice cold and silent, with slow, heavy movements", label: "Ice cold" },
+        { value: "fearless and heroic", label: "Heroic" },
       ]},
-      { key: "length", label: "Video length", type: "select", default: "8 seconds", options: [
-        { value: "8 seconds", label: "8 seconds" }, { value: "10 seconds", label: "10 seconds" }, { value: "15 seconds", label: "15 seconds" },
+      { key: "music", label: "Music", type: "select", default: "An original dark phonk beat with distorted bass and a cowbell pattern. It stays low and tense until the punch, drops at full power on the impact, and cuts out completely while the robot speaks.", options: [
+        { value: "An original dark phonk beat with distorted bass and a cowbell pattern. It stays low and tense until the punch, drops at full power on the impact, and cuts out completely while the robot speaks.", label: "Phonk drop" },
+        { value: "Original heavy dhol and tasha drums. They build slowly, hit hardest on the impact, and cut out completely while the robot speaks.", label: "Dhol & tasha" },
+        { value: "No music. Sound effects only, so I can add my own track.", label: "None (I'll add my own)" },
+      ]},
+      { key: "length", label: "Video length", type: "select", default: "15 seconds. Use the timings below.", options: [
+        { value: "15 seconds. Use the timings below.", label: "15 seconds" },
+        { value: "10 seconds. Keep the same order and shorten every shot in proportion.", label: "10 seconds" },
+        { value: "8 seconds. Keep the same order, shorten every shot in proportion and make the opening very quick.", label: "8 seconds" },
       ]},
     ],
-    prompt: `Create one continuous {{length}} vertical 9:16 video that looks like it was filmed on a phone.
+    prompt: `Create a vertical 9:16 video that looks like real phone footage of something impossible. One continuous take, no cuts.
+Length: {{length}}
 
-THE IDEA
-My parked motorcycle wakes up, stands as a guardian robot, gives me my helmet, then becomes my motorcycle again.
+THE STORY
+A blackout swallows my street. My parked motorcycle wakes up in the dark, rises as a robot, and strikes the road so hard that the power comes back.
 
-MY BIKE
-The attached photos show my real motorcycle.{{#model}} It is a {{model}}.{{/model}} Treat them as the only design source.
-- Keep its colours, stickers, tank shape, wheels, lights and number plate as they are in the photos.
-- Do not add parts, logos or colours that are not in the photos.
+LOCK MY BIKE (most important)
+The attached bike photos show my real motorcycle.{{#model}} It is a {{model}}.{{/model}}
+- Copy its paint, stickers, tank, headlight, forks, wheels, exhaust, mirrors and accessories exactly as they are.
+- Use the same bike in the first frame, inside the robot, and in the last frame.
+- If a detail is not visible in the photos, keep it plain. Do not invent badges, colours or parts.
 
-THE GUARDIAN
-An original robot, about twice my height, made only from the parts of my bike:
-- The headlight becomes its face, and its light becomes the eyes.
-- The fuel tank becomes the chest.
-- The front forks become the forearms, and the wheels rest on its back like shields.
-- The seat and tail section become the shoulders.
-Its personality is {{mood}}. It should not look like any robot from a film, show or toy.
+LOCK MY STREET
+{{street}}
+Its layout must not change during the video.
 
-LOCATION
-{{place}}.
+THE ROBOT
+An original machine, close to three metres tall, built only from my bike's own parts:
+- Headlight: a single wide visor instead of two eyes. It is the brightest thing in the scene.
+- Fuel tank: split down the middle into two chest plates, with hot orange light in the gap.
+- Front forks: the forearms. The front wheel spins inside the right fist.
+- Rear wheel: sits between the shoulder blades and turns slowly.
+- Exhaust: runs along the ribs and breathes out heat haze.
+Its attitude is {{mood}}. It must not resemble any robot from a film, show, game or toy.
 
-WHAT HAPPENS
-1. I walk towards my parked bike, seen from my own eyes. My shoes are at the bottom of the frame and my helmet is resting on the seat.
-2. The indicators blink twice on their own. I stop walking.
-3. The bike lifts itself off its stand. Panels slide apart and the frame unfolds upwards, one part at a time, until the guardian is standing.
-4. It goes down on one knee, picks up my helmet carefully and holds it out to me.
-5. It says in {{voice}}, in a deep, warm, slightly metallic voice: "{{line}}"
-6. My hands take the helmet. The guardian leans forward and folds itself back together, every part returning to its place.
-7. End on my bike, exactly as in the photos, engine running and headlight on, ready to go.
+SHOT BY SHOT
+[0:00-0:02] I am filming my street while walking. It is quiet. My bike is parked at the side, about ten steps ahead.
+[0:02-0:04] The furthest street light bursts and dies. Then the next one, and the next, racing towards me until everything is black. My breathing gets loud and the phone shakes.
+[0:04-0:05] Total darkness for a moment. Then one white beam snaps on: my bike's headlight, pointing straight into the lens.
+[0:05-0:08] The beam rises. In its glow I see pieces of the change: forks locking into arms, tank plates splitting, a wheel spinning up inside a fist, sparks on the road. I stumble backwards as it stands to its full height.
+[0:08-0:10] The robot steps into the middle of the road, turns its visor on me and leans down until it fills the frame. In {{voice}}, in a deep, rough, metallic voice, it says: "{{line}}"
+[0:10-0:12] It pulls back its right arm, the wheel in its fist screaming, and slams the fist into the road. Cracks of orange light shoot along the ground. A wall of dust and air knocks the camera low.
+[0:12-0:13] The street lights explode back on, one after another, running away from me down the whole street.
+[0:13-0:15] The dust clears. The robot is gone. My bike stands in the middle of the road, exactly as in the photos, engine running, headlight cutting through the dust. Hold on it.
 
 CAMERA
-Handheld, with small natural shakes and a short focus hunt when the bike starts to move. No cuts. Tilt up slowly as it stands.
+Handheld phone, slightly wide lens. Real mistakes: focus hunting in the dark, exposure jumping when the beam hits the lens, a hard jolt on the impact. Stay low so the robot looks huge.
 
-LIGHT AND REALISM
-Use only light that belongs in the location, plus the bike's own lamps. The guardian must have real weight: dust moves, the ground reacts and shadows match.
+LIGHT AND WEIGHT
+Before the blackout, use only the street lights. During it, use only the headlight, the orange glow and the sparks. Every step shakes dust loose, wires swing, and parked vehicles rock on the impact.
 
 SOUND
-Quiet surroundings first. Then relay clicks, sliding metal and a low engine hum that rises as it stands. Everything drops to near silence for the line. Finish with the engine starting. No music, so I can add my own track.
+Street lights popping, closer each time. Silence and my breathing. A relay click, then a rising engine growl. Metal locking in heavy, separate hits. A deep boom on the punch with a short ringing in the ears. Finish on the engine idling.
+Music: {{music}}
 
-AVOID
-Extra riders, on-screen text, watermarks, melting parts, changing colours, and a different bike at the end.`,
+DO NOT SHOW
+Extra people, injuries, damaged homes, on-screen text, watermarks, melting metal, changing colours, or a different bike at the end.`,
     steps: [
-      { title: "Take 3 photos", text: "Side, front and rear of your bike, in good light. Turn the headlight on for the front shot." },
-      { title: "Customize & copy", text: "Pick the place, the robot's line and the length your video tool supports, then copy the prompt." },
-      { title: "Generate", text: "Upload the photos to an AI video tool that accepts reference images, paste the prompt and run it. Try two or three times and keep the best one." },
-      { title: "Add music & post", text: "Open Instagram Edits, add your track so the beat lands when the robot stands up, then post and tag @crawlwithindrajit." },
+      { title: "Take 4 photos", text: "Side, front and rear of your bike in good light, plus your street at night. Leave out house numbers and other people's number plates." },
+      { title: "Customize & copy", text: "Pick the robot's line, mood and music, and the length your video tool supports. Then copy the prompt." },
+      { title: "Generate", text: "Upload the photos to an AI video tool that accepts reference images, paste the prompt and run it. If your tool only makes short clips, do it in two halves: up to 0:08, then the rest." },
+      { title: "Sync & post", text: "In Instagram Edits, line up the drop with the punch at 0:12. Post it and tag @crawlwithindrajit." },
     ],
     faq: [
       { q: "Is this bike transformation prompt free?", a: "Yes. Copy it, customize it and use it as many times as you like." },
       { q: "Which AI tool can make this video?", a: "One that accepts reference images and can create sound, such as Gemini or Kling. Limits, clip lengths and prices differ between tools and change often, so check yours first." },
+      { q: "Do I have to upload a photo of my street?", a: "No. Choose the Indian lane or the flyover under Where it happens, and upload only the bike photos." },
+      { q: "My tool can't make 15 seconds. What should I do?", a: "Choose 8 or 10 seconds, or make it in two parts. Use the last frame of the first part as the starting image of the second." },
       { q: "My bike looks different at the end. What can I do?", a: "Use sharper photos, especially the side view, and run it again. Shorter videos also keep the bike more consistent." },
       { q: "Can the robot speak Hindi or Bengali?", a: "Yes. Choose the language and type your own line above. Very short lines sound the most natural." },
-      { q: "Does it work with a scooter?", a: "Yes. Upload scooter photos and type its name in Make & model. You can edit the robot's parts in the copied text if something doesn't match, such as the fuel tank." },
     ],
   },
   {
