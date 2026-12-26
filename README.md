@@ -42,6 +42,7 @@ crawlwithindrajit-prompts/
 │   ├── PromptStudio.jsx         "Customize your prompt" + prompt box + Copy/Share/Download
 │   ├── ResultsGallery.jsx       result images + full-screen view
 │   ├── CompareSlider.jsx        before/after slider
+│   ├── PromptVideo.jsx          the finished video, played on the page
 │   ├── InstagramEmbed.jsx       Instagram reel or post
 │   ├── YouTube.jsx              "Ride along on YouTube" section (+ YouTubePlayer.jsx)
 │   ├── About.jsx                About block + "From the garage" gallery

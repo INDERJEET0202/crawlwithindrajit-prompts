@@ -5,6 +5,7 @@ import PromptStudio from "@/components/PromptStudio";
 import ResultsGallery from "@/components/ResultsGallery";
 import CompareSlider from "@/components/CompareSlider";
 import InstagramEmbed from "@/components/InstagramEmbed";
+import PromptVideo from "@/components/PromptVideo";
 import JsonLd from "@/components/JsonLd";
 import { Steps, Faq } from "@/components/Sections";
 import { SITE, PROMPTS } from "@/data/content";
@@ -124,12 +125,14 @@ export default async function PromptPage({ params }) {
 
         <section className="reel-block" aria-labelledby="reel-title">
           <div className="reel-text">
-            <p className="kicker">{ig?.type === "post" ? "On Instagram" : "Watch it"}</p>
-            <h2 id="reel-title">{ig?.type === "post" ? "See the post" : "See the reel"}</h2>
+            <p className="kicker">{ig?.type === "post" && !p.video ? "On Instagram" : "Watch it"}</p>
+            <h2 id="reel-title">{p.video ? (p.videoTitle || "See the video") : ig?.type === "post" ? "See the post" : "See the reel"}</h2>
             <p className="sub">{p.reelText || "This is what the prompt turns into once it is edited and set to music."}</p>
             <a className="btn btn-primary" href={SITE.instagram} target="_blank" rel="noopener">Follow @{SITE.handle}</a>
           </div>
-          <InstagramEmbed kind={ig} />
+          {p.video
+            ? <PromptVideo src={asset(p.video)} poster={images[0]?.src} title={p.title} />
+            : <InstagramEmbed kind={ig} />}
         </section>
 
         {p.steps?.length > 0 && (

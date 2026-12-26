@@ -73,7 +73,7 @@ export default async function HomePage() {
 
       <section className="section" id="prompts" aria-labelledby="prompts-title">
         <SectionHead id="prompts-title" kicker="01 — The library" title="AI prompt library"
-          sub="Every prompt is tested and comes with real results. Open one, customize it, copy it, create." />
+          sub="Open one, customize it, copy it, create. The examples use my own bike and photos." />
         <Library categories={categories}>
           {PROMPTS.map((p, i) => <PromptCard key={p.slug} prompt={p} index={i} />)}
           <MoreDropsCard />

@@ -75,9 +75,9 @@ export const YOUTUBE = {
    Use real results only.
    --------------------------------------------------------------------- */
 export const HERO_RIDES = [
+  { slug: "bike-guardian-transformation", image: "assets/images/prompts/bike-guardian-transformation/result-robot.jpg", line: "my Pulsar N160, standing up as a robot", alt: "Robot built from a Pulsar N160 on a dark street" },
   { slug: "sheru-bhai-photo", image: "assets/images/prompts/sheru-bhai-photo/result-street-night.jpg", line: "me and Sheru Bhai, festive street, warm string lights", alt: "Indrajit with Sheru Bhai the white lion on a festive street at night" },
   { slug: "sheru-bhai-photo", image: "assets/images/prompts/sheru-bhai-photo/result-gh-sign.jpg", line: "same night, same bike, now with a lion beside me", alt: "Indrajit leaning on his bike beside Sheru Bhai" },
-  { slug: "sheru-bhai-photo", image: "assets/images/prompts/sheru-bhai-photo/result-royal-sofa.jpg", line: "royal lounge, golden sofa, thumbs up", alt: "Indrajit and Sheru Bhai on a golden sofa" },
 ];
 
 /* ---------------------------------------------------------------------
@@ -92,6 +92,7 @@ export const HERO_RIDES = [
    cover:       image on the card;  ogImage: 1200×630 .jpg for link previews
    images:      result images, shown one above another
    reel:        link to the Instagram reel → embedded on the page
+   video:       the finished video as a file on this site (instead of an Instagram link)
    fields:      the "Customize your prompt" boxes (optional)
    prompt:      the prompt text between the backticks ` `
                 use {{key}} for a field, {{#key}}…{{/key}} for optional text
@@ -113,11 +114,13 @@ export const PROMPTS = [
     cover: "assets/images/prompts/bike-guardian-transformation/cover.jpg",
     ogImage: "assets/images/prompts/bike-guardian-transformation/og.jpg",
     reel: "",
-    reelText: "The finished video lands on Instagram first. Follow to catch it.",
+    video: "assets/videos/prompts/n160-robot-example.mp4", // plays on the page
+    videoTitle: "See an example",
+    imagesTitle: "Example", // change to "Real results" once there is a Street Blackout video
+    reelText: "My own N160 as a robot. I made this one with a different prompt, so yours will follow the Street Blackout story instead.",
     stepsTitle: "Make the video",
-    imagesTitle: "The bike it starts from", // change to "Real results" once result images are added
     images: [
-      { src: "assets/images/prompts/bike-guardian-transformation/cover.jpg", caption: "My Pulsar N160 · real photo", alt: "Side view of a black Bajaj Pulsar N160, the real bike used as the starting photo for the robot transformation video" },
+      { src: "assets/images/prompts/bike-guardian-transformation/result-robot.jpg", caption: "My N160 as a robot · different prompt", alt: "AI example: a black and red robot built from a Pulsar N160, with N160 badges on its chest, gold forks and glowing red eyes, standing on a street at night" },
     ],
     inputsTitle: "What to upload",
     inputsText: "Three photos of your bike and one of your street at night. The bike photos build the robot, and the street photo makes it happen where you live.",

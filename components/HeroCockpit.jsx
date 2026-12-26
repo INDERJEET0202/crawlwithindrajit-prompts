@@ -36,7 +36,7 @@ export default function HeroCockpit() {
 
   return (
     <div className={`cockpit${done ? " done" : ""}`} ref={root} style={{ "--p": progress }}>
-      <Link className="cp-screen" href={`/prompts/${ride.slug}/`} aria-label={`Open the prompt behind this picture: ${ride.alt}`}>
+      <Link className="cp-screen" href={`/prompts/${ride.slug}/`} aria-label={`See the prompt page: ${ride.alt}`}>
         <img key={ride.image} src={asset(ride.image)} alt={ride.alt} width="1200" height="900" fetchPriority={gear === 0 ? "high" : undefined} />
         <span className="cp-scan" aria-hidden="true" />
       </Link>
