@@ -86,7 +86,7 @@ export default async function PromptPage({ params }) {
         </header>
 
         <div className="feature">
-          <ResultsGallery images={images} />
+          <ResultsGallery images={images} title={p.imagesTitle} />
           <PromptStudio template={p.prompt} fields={p.fields || []} downloads={downloads.map(d => ({ src: d.src, download: d.download, label: d.label }))} />
         </div>
 

@@ -16,7 +16,7 @@ export const SITE = {
   dm: "https://ig.me/m/crawlwithindrajit", // opens an Instagram DM
   youtube: "https://www.youtube.com/@indrajitpal02",
   youtubeName: "Indrajit Pal",
-  youtubeChannelId: "UCBU4Wvjy9xXRbDBxWWR-I2w", // latest videos are pulled from YouTube on every deploy
+  youtubeChannelId: "UCBU4Wvjy9xXRbDBxWWR-I2w", // latest videos are pulled from YouTube every hour
   googleVerification: "qk_z3i3lw-ght1tn-V_4z3EIq2v1vC_8qscRFaMpXO4", // Google Search Console (HTML tag method)
   owner: "Indrajit",          // name shown on About + policy pages (use your legal name before selling)
   contactEmail: "",           // public email for customers — shown on Contact + policy pages when filled
@@ -70,6 +70,17 @@ export const YOUTUBE = {
 };
 
 /* ---------------------------------------------------------------------
+   HERO COCKPIT (top of the home page) — pictures shown on the bike's screen.
+   slug: the prompt it links to.  line: the text that gets typed (keep it short).
+   Use real results only.
+   --------------------------------------------------------------------- */
+export const HERO_RIDES = [
+  { slug: "sheru-bhai-photo", image: "assets/images/prompts/sheru-bhai-photo/result-street-night.jpg", line: "me and Sheru Bhai, festive street, warm string lights", alt: "Indrajit with Sheru Bhai the white lion on a festive street at night" },
+  { slug: "sheru-bhai-photo", image: "assets/images/prompts/sheru-bhai-photo/result-gh-sign.jpg", line: "same night, same bike, now with a lion beside me", alt: "Indrajit leaning on his bike beside Sheru Bhai" },
+  { slug: "sheru-bhai-photo", image: "assets/images/prompts/sheru-bhai-photo/result-royal-sofa.jpg", line: "royal lounge, golden sofa, thumbs up", alt: "Indrajit and Sheru Bhai on a golden sofa" },
+];
+
+/* ---------------------------------------------------------------------
    PROMPT LIBRARY — newest first. Copy a whole { ... } block to add one.
 
    slug:        short unique id → page lives at /prompts/<slug>/
@@ -87,6 +98,110 @@ export const YOUTUBE = {
    steps, faq:  shown on the prompt page
    --------------------------------------------------------------------- */
 export const PROMPTS = [
+  {
+    slug: "bike-guardian-transformation",
+    title: "Your Bike Wakes Up: Guardian Robot Transformation",
+    seoTitle: "Bike to Robot AI Video Prompt: Your Bike Wakes Up (Free)",
+    description: "Free AI video prompt that turns your own bike into a guardian robot. It stands up, hands you your helmet and folds back into your bike. Easy to customize.",
+    keywords: ["bike transformation AI prompt", "bike to robot AI video", "bike robot reel prompt", "AI video prompt bike", "motorcycle robot AI video", "AI bike reel"],
+    published: "2026-12-26",
+    category: "Video",
+    price: "Free",
+    summary: "Upload photos of your bike. It wakes up in the parking spot, unfolds into a guardian robot, hands you your helmet and folds back into your exact bike.",
+    tools: ["Gemini", "Kling"],
+    output: "1 video · 9:16",
+    cover: "assets/images/prompts/bike-guardian-transformation/cover.jpg",
+    ogImage: "assets/images/prompts/bike-guardian-transformation/og.jpg",
+    reel: "",
+    reelText: "The finished video lands on Instagram first. Follow to catch it.",
+    stepsTitle: "Make the video",
+    imagesTitle: "The bike it starts from", // change to "Real results" once result images are added
+    images: [
+      { src: "assets/images/prompts/bike-guardian-transformation/cover.jpg", caption: "My Pulsar N160 · real photo", alt: "Side view of a black Bajaj Pulsar N160, the real bike used as the starting photo for the robot transformation video" },
+    ],
+    inputsTitle: "What to upload",
+    inputsText: "Three clear photos of your bike. The robot is built from these, so the more detail they show, the more it looks like yours.",
+    inputs: [
+      { src: "assets/images/prompts/bike-guardian-transformation/input-side.jpg", label: "Side", tip: "The whole bike in daylight. The most important one." },
+      { src: "assets/images/prompts/bike-guardian-transformation/input-front.jpg", label: "Front", tip: "Headlight on, so the robot's eyes match it." },
+      { src: "assets/images/prompts/bike-guardian-transformation/input-rear.jpg", label: "Rear", tip: "Tail light, seat and exhaust." },
+    ],
+    fields: [
+      { key: "model", label: "Make & model (optional)", type: "text", default: "", placeholder: "e.g. Bajaj Pulsar N160" },
+      { key: "place", label: "Where it happens", type: "select", default: "an empty basement parking lot with flickering tube lights", options: [
+        { value: "an empty basement parking lot with flickering tube lights", label: "Basement parking" },
+        { value: "a narrow Indian lane just after rain, with puddles and shop signs glowing", label: "Rainy lane at night" },
+        { value: "a roadside chai stall at dawn, with steam and soft mist", label: "Chai stall at dawn" },
+        { value: "a mountain viewpoint at sunset with clouds below", label: "Mountain viewpoint" },
+      ]},
+      { key: "line", label: "What the robot says", type: "text", default: "You're late. Let's ride.", placeholder: "Keep it under 6 words" },
+      { key: "voice", label: "Language", type: "select", default: "English", options: [
+        { value: "English", label: "English" }, { value: "Hindi", label: "Hindi" }, { value: "Bengali", label: "Bengali" },
+      ]},
+      { key: "mood", label: "Robot's mood", type: "select", default: "calm and loyal, like an old friend", options: [
+        { value: "calm and loyal, like an old friend", label: "Loyal friend" },
+        { value: "proud and heroic", label: "Heroic" },
+        { value: "playful and a little cheeky", label: "Playful" },
+      ]},
+      { key: "length", label: "Video length", type: "select", default: "8 seconds", options: [
+        { value: "8 seconds", label: "8 seconds" }, { value: "10 seconds", label: "10 seconds" }, { value: "15 seconds", label: "15 seconds" },
+      ]},
+    ],
+    prompt: `Create one continuous {{length}} vertical 9:16 video that looks like it was filmed on a phone.
+
+THE IDEA
+My parked motorcycle wakes up, stands as a guardian robot, gives me my helmet, then becomes my motorcycle again.
+
+MY BIKE
+The attached photos show my real motorcycle.{{#model}} It is a {{model}}.{{/model}} Treat them as the only design source.
+- Keep its colours, stickers, tank shape, wheels, lights and number plate as they are in the photos.
+- Do not add parts, logos or colours that are not in the photos.
+
+THE GUARDIAN
+An original robot, about twice my height, made only from the parts of my bike:
+- The headlight becomes its face, and its light becomes the eyes.
+- The fuel tank becomes the chest.
+- The front forks become the forearms, and the wheels rest on its back like shields.
+- The seat and tail section become the shoulders.
+Its personality is {{mood}}. It should not look like any robot from a film, show or toy.
+
+LOCATION
+{{place}}.
+
+WHAT HAPPENS
+1. I walk towards my parked bike, seen from my own eyes. My shoes are at the bottom of the frame and my helmet is resting on the seat.
+2. The indicators blink twice on their own. I stop walking.
+3. The bike lifts itself off its stand. Panels slide apart and the frame unfolds upwards, one part at a time, until the guardian is standing.
+4. It goes down on one knee, picks up my helmet carefully and holds it out to me.
+5. It says in {{voice}}, in a deep, warm, slightly metallic voice: "{{line}}"
+6. My hands take the helmet. The guardian leans forward and folds itself back together, every part returning to its place.
+7. End on my bike, exactly as in the photos, engine running and headlight on, ready to go.
+
+CAMERA
+Handheld, with small natural shakes and a short focus hunt when the bike starts to move. No cuts. Tilt up slowly as it stands.
+
+LIGHT AND REALISM
+Use only light that belongs in the location, plus the bike's own lamps. The guardian must have real weight: dust moves, the ground reacts and shadows match.
+
+SOUND
+Quiet surroundings first. Then relay clicks, sliding metal and a low engine hum that rises as it stands. Everything drops to near silence for the line. Finish with the engine starting. No music, so I can add my own track.
+
+AVOID
+Extra riders, on-screen text, watermarks, melting parts, changing colours, and a different bike at the end.`,
+    steps: [
+      { title: "Take 3 photos", text: "Side, front and rear of your bike, in good light. Turn the headlight on for the front shot." },
+      { title: "Customize & copy", text: "Pick the place, the robot's line and the length your video tool supports, then copy the prompt." },
+      { title: "Generate", text: "Upload the photos to an AI video tool that accepts reference images, paste the prompt and run it. Try two or three times and keep the best one." },
+      { title: "Add music & post", text: "Open Instagram Edits, add your track so the beat lands when the robot stands up, then post and tag @crawlwithindrajit." },
+    ],
+    faq: [
+      { q: "Is this bike transformation prompt free?", a: "Yes. Copy it, customize it and use it as many times as you like." },
+      { q: "Which AI tool can make this video?", a: "One that accepts reference images and can create sound, such as Gemini or Kling. Limits, clip lengths and prices differ between tools and change often, so check yours first." },
+      { q: "My bike looks different at the end. What can I do?", a: "Use sharper photos, especially the side view, and run it again. Shorter videos also keep the bike more consistent." },
+      { q: "Can the robot speak Hindi or Bengali?", a: "Yes. Choose the language and type your own line above. Very short lines sound the most natural." },
+      { q: "Does it work with a scooter?", a: "Yes. Upload scooter photos and type its name in Make & model. You can edit the robot's parts in the copied text if something doesn't match, such as the fuel tank." },
+    ],
+  },
   {
     slug: "sheru-bhai-photo",
     title: "Create Your Own Picture with Sheru Bhai",

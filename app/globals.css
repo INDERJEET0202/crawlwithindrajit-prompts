@@ -90,15 +90,6 @@ img { max-width: 100%; display: block; }
     radial-gradient(900px 500px at 10% 0%, rgba(255,90,31,.15), transparent 60%),
     var(--bg);
 }
-.hero-sun {
-  position: absolute; z-index: -1; right: -6vw; bottom: 18%;
-  width: min(52vw, 620px); aspect-ratio: 1; border-radius: 50%;
-  background: linear-gradient(180deg, var(--accent-3) 0%, var(--accent) 45%, var(--accent-2) 100%);
-  -webkit-mask: repeating-linear-gradient(180deg, #000 0 22px, transparent 22px 30px);
-          mask: repeating-linear-gradient(180deg, #000 0 22px, transparent 22px 30px);
-  opacity: .85; filter: saturate(1.1);
-  animation: float 8s ease-in-out infinite;
-}
 .hero-road {
   position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 32%;
   background:
@@ -111,9 +102,9 @@ img { max-width: 100%; display: block; }
           mask: linear-gradient(0deg, #000 30%, transparent);
 }
 @keyframes road { to { background-position: 0 0, 0 0, 0 40px; } }
-@keyframes float { 50% { transform: translateY(-14px); } }
 
 .hero-inner { max-width: var(--max); margin: 0 auto; width: 100%; }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .6rem;
   font-family: var(--mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .12em;
@@ -125,7 +116,7 @@ img { max-width: 100%; display: block; }
 
 .hero h1 {
   font-family: var(--display); font-weight: 400; text-transform: uppercase;
-  font-size: clamp(3rem, 9.5vw, 8rem); line-height: .92; letter-spacing: .005em;
+  font-size: clamp(3rem, 5.2vw, 4.75rem); line-height: 1; letter-spacing: .005em;
   margin: 1.4rem 0 1.4rem;
 }
 .hero h1 em {
@@ -589,6 +580,59 @@ a.contact-card:hover { border-color: var(--accent); transform: translateY(-2px);
 @media (min-width: 761px) { .nav-links .nav-yt-label { display: none; } }
 @media (max-width: 480px) { .yt-shorts { grid-template-columns: repeat(2, 1fr); } }
 
+/* ============ HERO COCKPIT (see components/HeroCockpit.jsx) ============ */
+.cockpit { position: relative; padding: 12px 12px 0; border-radius: 34px 34px 96px 34px; border: 1px solid #33333e; background: linear-gradient(160deg, #22222a, #0e0e12 55%); box-shadow: 0 40px 80px -40px rgba(255,46,136,.5), inset 0 1px 0 rgba(255,255,255,.08); }
+.cp-screen { position: relative; display: block; aspect-ratio: 5 / 4; border-radius: 24px; overflow: hidden; background: #060608; }
+.cp-screen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.cp-screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, rgba(8,8,11,.75)); }
+/* while "generating": blurred, revealed from the bottom up */
+.cockpit:not(.done) .cp-screen img { clip-path: inset(calc((1 - var(--p)) * 100%) 0 0 0); filter: blur(calc((1 - var(--p)) * 14px)) saturate(calc(.4 + var(--p) * .6)); }
+.cp-scan { position: absolute; left: 0; right: 0; z-index: 1; height: 2px; bottom: calc(var(--p) * 100%); background: var(--accent-3); box-shadow: 0 0 22px 5px rgba(255,90,31,.6); }
+.cockpit.done .cp-scan { opacity: 0; transition: opacity .3s; }
+.cp-dash { position: relative; z-index: 2; display: grid; grid-template-columns: 128px 1fr; column-gap: 1.1rem; row-gap: .7rem; align-items: end; padding: 0 3rem 1.300rem .4rem; margin-top: -58px; }
+.cp-gauge { grid-row: 1 / 3; position: relative; width: 128px; height: 128px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle, #17171d 58%, #0b0b0f); box-shadow: 0 0 0 5px #0e0e12, 0 14px 30px rgba(0,0,0,.6); }
+.cp-gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 7; }
+.cp-track { stroke: #2b2b35; stroke-dasharray: 1.200 .8; }
+.cp-rev { stroke: url(#rev); stroke-dasharray: calc(var(--p) * 100) 200; }
+.cp-gauge strong { font: 400 2.300rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.cp-gauge span { font: 600 .62rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-top: .3rem; }
+.cockpit.done .cp-gauge span { color: var(--accent-3); }
+.cp-line { min-height: 2.900em; margin-top: 70px; font: 500 .84rem/1.450 var(--mono); color: var(--text); }
+.cp-line i { display: inline-block; width: 8px; height: 1em; margin-left: 3px; vertical-align: -2px; background: var(--accent); animation: pulse 1s infinite; }
+.cp-gears { display: flex; gap: .45rem; }
+.cp-gears button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: #131318; color: var(--muted); font: 400 1.050rem var(--display); cursor: pointer; transition: .2s; }
+.cp-gears button:hover { color: var(--text); border-color: var(--muted); }
+.cp-gears button.on { color: #0a0a0c; background: var(--accent-3); border-color: var(--accent-3); }
+.cp-gears button:focus-visible, .cp-screen:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 960px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(3rem, 10vw, 5.500rem); }
+  .cockpit { max-width: 560px; }
+}
+@media (max-width: 480px) {
+  .cockpit { border-radius: 26px 26px 64px 26px; }
+  .cp-dash { grid-template-columns: 104px 1fr; padding-right: 1.100rem; }
+  .cp-gauge { width: 104px; height: 104px; }
+  .cp-gauge strong { font-size: 1.900rem; }
+  .cp-line { font-size: .78rem; }
+}
+
+/* ============ CURSOR GLOW + CARD TILT (see components/CursorFx.jsx) ============ */
+.cursor-glow { position: fixed; top: -260px; left: -260px; width: 520px; height: 520px; border-radius: 50%; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .4s; mix-blend-mode: screen; will-change: transform;
+  background: radial-gradient(circle, rgba(255,90,31,.2) 0%, rgba(255,46,136,.09) 38%, transparent 68%); }
+.cursor-glow.on { opacity: 1; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card, .product, .step, .fact, .shot, .garage-item, .cockpit { transition: transform .5s cubic-bezier(.2,.8,.3,1), border-color .3s ease; }
+  .card.tilting, .product.tilting, .step.tilting, .fact.tilting, .shot.tilting, .garage-item.tilting, .cockpit.tilting {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+    transition: transform .12s ease-out, border-color .3s ease; border-color: rgba(255,90,31,.55); }
+  /* light spot on the card, under the cursor */
+  .card, .product, .step, .fact { position: relative; }
+  .card::after, .product::after, .step::after, .fact::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,140,80,.17), transparent 70%); }
+  .card.tilting::after, .product.tilting::after, .step.tilting::after, .fact.tilting::after { opacity: 1; }
+}
+
 /* ============ RESPONSIVE ============ */
 @media (max-width: 760px) {
   .nav-toggle { display: block; }
@@ -601,7 +645,6 @@ a.contact-card:hover { border-color: var(--accent); transform: translateY(-2px);
   .nav-links.open { transform: none; }
   .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(4.5px) rotate(45deg); }
   .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
-  .hero-sun { width: 80vw; right: -25vw; bottom: 30%; opacity: .5; }
   .logo { font-size: 1.1rem; }
   .footer { flex-direction: column; align-items: flex-start; }
 }

@@ -1,5 +1,6 @@
 import PromptCard, { MoreDropsCard } from "@/components/PromptCard";
 import Library from "@/components/Library";
+import HeroCockpit from "@/components/HeroCockpit";
 import YouTubeSection from "@/components/YouTube";
 import { AboutBlock, GarageGallery } from "@/components/About";
 import { SectionHead, Steps, Facts, Products } from "@/components/Sections";
@@ -38,27 +39,29 @@ export default async function HomePage() {
       <JsonLd data={jsonld} />
 
       <section className="hero">
-        <div className="hero-sun" aria-hidden="true" />
         <div className="hero-road" aria-hidden="true" />
         <div className="hero-inner">
-          <a href={SITE.instagram} className="eyebrow" target="_blank" rel="noopener">
-            <span className="dot" /> @{SITE.handle} · AI prompt studio
-          </a>
-          <h1>Ride the machine.<br /><em>Prompt the chaos.</em></h1>
-          <p className="lead">
-            Free, tested AI prompts for ChatGPT and Gemini — create cinematic images of your bike,
-            drop it into game-style worlds and turn the results into reels. Prompt packs,
-            reel kits and Claude skills coming soon.
-          </p>
-          <div className="hero-cta">
-            <a href="#prompts" className="btn btn-primary">Browse prompts →</a>
-            <a href="#shop" className="btn btn-ghost">What&apos;s coming</a>
+          <div className="hero-copy">
+            <a href={SITE.instagram} className="eyebrow" target="_blank" rel="noopener">
+              <span className="dot" /> @{SITE.handle} · AI prompt studio
+            </a>
+            <h1>Ride the machine.<br /><em>Prompt the chaos.</em></h1>
+            <p className="lead">
+              Free, tested AI prompts for ChatGPT and Gemini — create cinematic images of your bike,
+              drop it into game-style worlds and turn the results into reels. Prompt packs,
+              reel kits and Claude skills coming soon.
+            </p>
+            <div className="hero-cta">
+              <a href="#prompts" className="btn btn-primary">Browse prompts →</a>
+              <a href="#shop" className="btn btn-ghost">What&apos;s coming</a>
+            </div>
+            <ul className="hero-stats">
+              <li><strong>{PROMPTS.length}</strong><span>Free prompts</span></li>
+              <li><strong>1-click</strong><span>Copy</span></li>
+              <li><strong>Soon</strong><span>Packs &amp; skills</span></li>
+            </ul>
           </div>
-          <ul className="hero-stats">
-            <li><strong>{PROMPTS.length}</strong><span>Free prompts</span></li>
-            <li><strong>1-click</strong><span>Copy</span></li>
-            <li><strong>Soon</strong><span>Packs &amp; skills</span></li>
-          </ul>
+          <HeroCockpit />
         </div>
       </section>
 

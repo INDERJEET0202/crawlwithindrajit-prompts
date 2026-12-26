@@ -46,6 +46,8 @@ crawlwithindrajit-prompts/
 │   ├── YouTube.jsx              "Ride along on YouTube" section (+ YouTubePlayer.jsx)
 │   ├── About.jsx                About block + "From the garage" gallery
 │   ├── LegalPage.jsx            layout for the policy pages
+│   ├── HeroCockpit.jsx          animated bike cockpit at the top of the home page
+│   ├── CursorFx.jsx             glow behind the cursor + cards that tilt towards it
 │   ├── Sections.jsx             steps, facts, shop products, FAQ, section headings
 │   └── Icons.jsx, Logo.jsx, Toaster.jsx, JsonLd.jsx, SunsetScene.jsx, AutoplayVideo.jsx
 │

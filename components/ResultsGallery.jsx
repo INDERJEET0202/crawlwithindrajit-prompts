@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 /** "Real results" images; click one to see it full screen. */
-export default function ResultsGallery({ images }) {
+export default function ResultsGallery({ images, title = "Real results" }) {
   const [open, setOpen] = useState(null);
 
   useEffect(() => {
@@ -15,7 +15,7 @@ export default function ResultsGallery({ images }) {
 
   return (
     <div className="feature-media">
-      <h2 className="label">Real results</h2>
+      <h2 className="label">{title}</h2>
       {images.map((img, i) => (
         <figure className={`shot${img.h > img.w ? " portrait" : ""}`} key={img.src}>
           <button className="shot-btn" type="button" aria-label={`View ${img.caption} full size`} onClick={() => setOpen(img)}>

@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer, { Cta } from "@/components/Footer";
 import Toaster from "@/components/Toaster";
+import CursorFx from "@/components/CursorFx";
 import { SITE } from "@/data/content";
 import { abs } from "@/lib/site";
 import "./globals.css";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${anton.variable} ${inter.variable} ${mono.variable}`}>
       <body>
         <div className="grain" aria-hidden="true" />
+        <CursorFx />
         <Header />
         {children}
         <Cta />
