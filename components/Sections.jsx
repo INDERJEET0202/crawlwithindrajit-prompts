@@ -21,6 +21,7 @@ export function Steps({ steps, withTags = false }) {
           <span className="step-num">{pad(i + 1)}</span>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
+          {s.link && <a className="step-link" href={s.link.href} target="_blank" rel="noopener">{s.link.label} ↗</a>}
           {withTags && s.tag && <span className="tag">{s.tag}</span>}
         </li>
       ))}

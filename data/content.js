@@ -104,12 +104,13 @@ export const PROMPTS = [
     title: "Your Bike Wakes Up: Street Blackout",
     seoTitle: "Bike to Robot AI Video Prompt: Street Blackout (Free)",
     description: "Free AI video prompt: the lights on your street go out, your bike rises as a robot and brings the power back. Full shot list, sound design, easy to customize.",
-    keywords: ["bike transformation AI prompt", "bike to robot AI video", "bike robot reel prompt", "AI video prompt bike", "motorcycle robot AI video", "phonk bike reel AI"],
+    keywords: ["Google Flow bike prompt", "bike transformation AI prompt", "bike to robot AI video", "bike robot reel prompt", "AI video prompt bike", "motorcycle robot AI video", "phonk bike reel AI"],
     published: "2026-12-26",
+    updated: "2026-12-27",
     category: "Video",
     price: "Free",
     summary: "The lights on your own street die one by one. Your bike wakes in the dark, rises as a robot and hits the road so hard the power comes back.",
-    tools: ["Gemini", "Kling"],
+    tools: ["Google Flow", "Kling"],
     output: "1 video · 9:16 · up to 15 sec",
     cover: "assets/images/prompts/bike-guardian-transformation/cover.jpg",
     ogImage: "assets/images/prompts/bike-guardian-transformation/og.jpg",
@@ -123,7 +124,7 @@ export const PROMPTS = [
       { src: "assets/images/prompts/bike-guardian-transformation/result-robot.jpg", caption: "My N160 as a robot · different prompt", alt: "AI example: a black and red robot built from a Pulsar N160, with N160 badges on its chest, gold forks and glowing red eyes, standing on a street at night" },
     ],
     inputsTitle: "What to upload",
-    inputsText: "Three photos of your bike and one of your street at night. The bike photos build the robot, and the street photo makes it happen where you live.",
+    inputsText: "Your bike, your bike key and your street at night. If your tool only takes a few images, use the side view, the key and the street.",
     inputs: [
       { src: "assets/images/prompts/bike-guardian-transformation/input-side.jpg", label: "Side", tip: "The whole bike in daylight. The most important one." },
       { src: "assets/images/prompts/bike-guardian-transformation/input-front.jpg", label: "Front", tip: "Headlight on, so the robot's eyes match it." },
@@ -132,6 +133,10 @@ export const PROMPTS = [
     ],
     fields: [
       { key: "model", label: "Make & model (optional)", type: "text", default: "", placeholder: "e.g. Bajaj Pulsar N160" },
+      { key: "key", label: "Bike key", type: "select", default: "the exact key in the attached key photo, with the same shape, colour and keychain", options: [
+        { value: "the exact key in the attached key photo, with the same shape, colour and keychain", label: "Yes, I'm adding a key photo" },
+        { value: "", label: "No key in the video" },
+      ]},
       { key: "street", label: "Where it happens", type: "select", default: "My own street, exactly as in the attached street photo: same houses, walls, wires, poles and road surface. Show it at night.", options: [
         { value: "My own street, exactly as in the attached street photo: same houses, walls, wires, poles and road surface. Show it at night.", label: "My street (upload a photo)" },
         { value: "A narrow Indian residential lane at night, with parked scooters, hanging wires, closed shutters and a wet road.", label: "Indian lane (no photo needed)" },
@@ -169,7 +174,10 @@ The attached bike photos show my real motorcycle.{{#model}} It is a {{model}}.{{
 - Use the same bike in the first frame, inside the robot, and in the last frame.
 - If a detail is not visible in the photos, keep it plain. Do not invent badges, colours or parts.
 
-LOCK MY STREET
+{{#key}}LOCK MY KEY
+My hand holds {{key}}. Keep it in my hand the whole time, always the right size.
+
+{{/key}}LOCK MY STREET
 {{street}}
 Its layout must not change during the video.
 
@@ -183,14 +191,14 @@ An original machine, close to three metres tall, built only from my bike's own p
 Its attitude is {{mood}}. It must not resemble any robot from a film, show, game or toy.
 
 SHOT BY SHOT
-[0:00-0:02] I am filming my street while walking. It is quiet. My bike is parked at the side, about ten steps ahead.
+[0:00-0:02] I am filming my street while walking. It is quiet. My bike is parked at the side, about ten steps ahead.{{#key}} My key swings from my fingers at the bottom of the frame.{{/key}}
 [0:02-0:04] The furthest street light bursts and dies. Then the next one, and the next, racing towards me until everything is black. My breathing gets loud and the phone shakes.
 [0:04-0:05] Total darkness for a moment. Then one white beam snaps on: my bike's headlight, pointing straight into the lens.
 [0:05-0:08] The beam rises. In its glow I see pieces of the change: forks locking into arms, tank plates splitting, a wheel spinning up inside a fist, sparks on the road. I stumble backwards as it stands to its full height.
 [0:08-0:10] The robot steps into the middle of the road, turns its visor on me and leans down until it fills the frame. In {{voice}}, in a deep, rough, metallic voice, it says: "{{line}}"
 [0:10-0:12] It pulls back its right arm, the wheel in its fist screaming, and slams the fist into the road. Cracks of orange light shoot along the ground. A wall of dust and air knocks the camera low.
 [0:12-0:13] The street lights explode back on, one after another, running away from me down the whole street.
-[0:13-0:15] The dust clears. The robot is gone. My bike stands in the middle of the road, exactly as in the photos, engine running, headlight cutting through the dust. Hold on it.
+[0:13-0:15] The dust clears. The robot is gone. My bike stands in the middle of the road, exactly as in the photos, engine running, headlight cutting through the dust.{{#key}} I raise my key towards it, and the indicators blink once in reply.{{/key}} Hold on it.
 
 CAMERA
 Handheld phone, slightly wide lens. Real mistakes: focus hunting in the dark, exposure jumping when the beam hits the lens, a hard jolt on the impact. Stay low so the robot looks huge.
@@ -205,15 +213,18 @@ Music: {{music}}
 DO NOT SHOW
 Extra people, injuries, damaged homes, on-screen text, watermarks, melting metal, changing colours, or a different bike at the end.`,
     steps: [
-      { title: "Take 4 photos", text: "Side, front and rear of your bike in good light, plus your street at night. Leave out house numbers and other people's number plates." },
-      { title: "Customize & copy", text: "Pick the robot's line, mood and music, and the length your video tool supports. Then copy the prompt." },
-      { title: "Generate", text: "Upload the photos to an AI video tool that accepts reference images, paste the prompt and run it. If your tool only makes short clips, do it in two halves: up to 0:08, then the rest." },
-      { title: "Sync & post", text: "In Instagram Edits, line up the drop with the punch at 0:12. Post it and tag @crawlwithindrajit." },
+      { title: "Take the photos", text: "Your bike from the side, front and rear, a close-up of the bike key on a plain surface, and your street at night. Leave out house numbers and other people's number plates." },
+      { title: "Open Google Flow", text: "Sign in with your Google account, start a new project and choose Video in the prompt box.", link: { href: "https://flow.google.com/", label: "Open Flow" } },
+      { title: "Add bike and key images", text: "Add your bike and key photos as ingredients, then the street photo. Ingredients are the reference images Flow keeps consistent. If it limits how many you can add, keep the bike's side view, the key and the street." },
+      { title: "Paste the prompt", text: "Customize the prompt above, copy it and paste it into Flow. Set the shape to 9:16 and the longest length you're offered, and pick the same length in the customizer." },
+      { title: "Generate and choose", text: "Make two or three versions. Check that the bike looks right in the last shot, then download the best one." },
+      { title: "Edit & post", text: "Open Instagram Edits, line up the music drop with the punch, then post it and tag @crawlwithindrajit." },
     ],
     faq: [
       { q: "Is this bike transformation prompt free?", a: "Yes. Copy it, customize it and use it as many times as you like." },
-      { q: "Which AI tool can make this video?", a: "One that accepts reference images and can create sound, such as Gemini or Kling. Limits, clip lengths and prices differ between tools and change often, so check yours first." },
-      { q: "Do I have to upload a photo of my street?", a: "No. Choose the Indian lane or the flyover under Where it happens, and upload only the bike photos." },
+      { q: "Which AI tool can make this video?", a: "I use Google Flow. Any tool that accepts reference images and can create sound works too, such as Kling. Limits, clip lengths and prices differ between tools and change often, so check yours first." },
+      { q: "Do I have to upload a photo of my street?", a: "No. Choose the Indian lane or the flyover under Where it happens, and upload only the bike and key photos." },
+      { q: "Do I need the bike key photo?", a: "It's optional. It makes the video feel personal, because your own key is in your hand. Choose No key in the video if you don't want it." },
       { q: "My tool can't make 15 seconds. What should I do?", a: "Choose 8 or 10 seconds, or make it in two parts. Use the last frame of the first part as the starting image of the second." },
       { q: "My bike looks different at the end. What can I do?", a: "Use sharper photos, especially the side view, and run it again. Shorter videos also keep the bike more consistent." },
       { q: "Can the robot speak Hindi or Bengali?", a: "Yes. Choose the language and type your own line above. Very short lines sound the most natural." },

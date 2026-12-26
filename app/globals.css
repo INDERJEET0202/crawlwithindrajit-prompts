@@ -240,6 +240,12 @@ img { max-width: 100%; display: block; }
 }
 .step-num { font-family: var(--display); font-size: 3rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--accent); }
 .step h3 { font-size: 1.15rem; margin: 1rem 0 .5rem; }
+.step-link { display: inline-block; margin-top: .8rem; color: var(--accent); font-weight: 600; font-size: .92rem; }
+.step-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* six steps: three per row */
+.steps:has(.step:nth-child(6)) { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1000px) { .steps:has(.step:nth-child(6)) { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .steps:has(.step:nth-child(6)) { grid-template-columns: 1fr; } }
 .step p { color: var(--muted); font-size: .93rem; }
 .tag { display: inline-block; margin-top: 1rem; font: .72rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
 
