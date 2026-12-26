@@ -38,9 +38,7 @@ crawlwithindrajit-prompts/
 │   ├── Header.jsx               top bar + mobile menu
 │   ├── Footer.jsx               footer + "New prompts drop…" banner
 │   ├── PromptCard.jsx           card in the library
-│   ├── Library.jsx              library grid + search + filters (Saved / Liked too)
-│   ├── QuickView.jsx            the pop-up that opens when you click a prompt card
-│   ├── PromptActions.jsx        Like / Save / Share + "Copy & open ChatGPT / Gemini"
+│   ├── Library.jsx              library grid + category filters
 │   ├── PromptStudio.jsx         "Customize your prompt" + prompt box + Copy/Share/Download
 │   ├── ResultsGallery.jsx       result images + full-screen view
 │   ├── CompareSlider.jsx        before/after slider
@@ -56,8 +54,6 @@ crawlwithindrajit-prompts/
 │   ├── youtube.js               latest videos from your channel (refreshes every hour)
 │   ├── images.js                reads photo sizes (portrait vs landscape)
 │   ├── site.js                  URL helpers
-│   ├── favorites.js             remembers likes + saves in the visitor's browser
-│   ├── quick-view.js            picks the data the pop-up needs
 │   └── clipboard.js             copy button + toast
 │
 ├── public/                      ← FILES SERVED AS-IS

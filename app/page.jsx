@@ -1,3 +1,4 @@
+import PromptCard, { MoreDropsCard } from "@/components/PromptCard";
 import Library from "@/components/Library";
 import YouTubeSection from "@/components/YouTube";
 import { AboutBlock, GarageGallery } from "@/components/About";
@@ -6,7 +7,6 @@ import JsonLd from "@/components/JsonLd";
 import { SITE, ABOUT, PROMPTS, PRODUCTS, STEPS, FACTS } from "@/data/content";
 import { abs, asset, promptPath } from "@/lib/site";
 import { getYouTube } from "@/lib/youtube";
-import { quickView } from "@/lib/quick-view";
 
 // Rebuild this page at most once an hour so new YouTube uploads show up automatically
 export const revalidate = 3600;
@@ -23,6 +23,7 @@ const MARQUEE = ["AI PROMPTS", "REEL KITS", "CLAUDE SKILLS", "BIKER CULTURE", "G
 
 export default async function HomePage() {
   const youtube = await getYouTube();
+  const categories = [...new Set(PROMPTS.map(p => p.category))];
 
   const jsonld = [
     { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: abs("/"), description: SITE.description, inLanguage: "en" },
@@ -70,7 +71,10 @@ export default async function HomePage() {
       <section className="section" id="prompts" aria-labelledby="prompts-title">
         <SectionHead id="prompts-title" kicker="01 — The library" title="AI prompt library"
           sub="Every prompt is tested and comes with real results. Open one, customize it, copy it, create." />
-        <Library items={PROMPTS.map(quickView)} />
+        <Library categories={categories}>
+          {PROMPTS.map((p, i) => <PromptCard key={p.slug} prompt={p} index={i} />)}
+          <MoreDropsCard />
+        </Library>
       </section>
 
       <section className="section section-alt" id="shop" aria-labelledby="shop-title">

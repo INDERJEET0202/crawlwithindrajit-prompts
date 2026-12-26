@@ -87,7 +87,7 @@ export default async function PromptPage({ params }) {
 
         <div className="feature">
           <ResultsGallery images={images} />
-          <PromptStudio slug={p.slug} title={p.title} needsPhotos={inputs.length > 0} template={p.prompt} fields={p.fields || []} downloads={downloads.map(d => ({ src: d.src, download: d.download, label: d.label }))} />
+          <PromptStudio template={p.prompt} fields={p.fields || []} downloads={downloads.map(d => ({ src: d.src, download: d.download, label: d.label }))} />
         </div>
 
         {p.compare && (
