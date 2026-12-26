@@ -113,7 +113,7 @@ export const PROMPTS = [
     output: "1 video · 9:16 · up to 15 sec",
     cover: "assets/images/prompts/bike-guardian-transformation/cover.jpg",
     ogImage: "assets/images/prompts/bike-guardian-transformation/og.jpg",
-    reel: "",
+    reel: "https://www.instagram.com/p/Dha-9_2A0o3/", // Instagram post, shown next to the video
     video: "assets/videos/prompts/n160-robot-example.mp4", // plays on the page
     videoTitle: "See an example",
     imagesTitle: "Example", // change to "Real results" once there is a Street Blackout video

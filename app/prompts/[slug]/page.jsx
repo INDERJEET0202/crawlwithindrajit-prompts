@@ -130,9 +130,10 @@ export default async function PromptPage({ params }) {
             <p className="sub">{p.reelText || "This is what the prompt turns into once it is edited and set to music."}</p>
             <a className="btn btn-primary" href={SITE.instagram} target="_blank" rel="noopener">Follow @{SITE.handle}</a>
           </div>
-          {p.video
-            ? <PromptVideo src={asset(p.video)} poster={images[0]?.src} title={p.title} />
-            : <InstagramEmbed kind={ig} />}
+          <div className="phones">
+            {p.video && <PromptVideo src={asset(p.video)} poster={images[0]?.src} title={p.title} />}
+            {(ig || !p.video) && <InstagramEmbed kind={ig} />}
+          </div>
         </section>
 
         {p.steps?.length > 0 && (
