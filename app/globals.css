@@ -132,6 +132,7 @@ img { max-width: 100%; display: block; }
 
 /* ============ MARQUEE ============ */
 .marquee {
+  margin-top: -1.5rem; /* sits a little higher, over the bottom of the hero */
   overflow: hidden; border-block: 1px solid var(--line);
   background: var(--accent); color: #000; transform: rotate(-1.2deg) scale(1.02);
 }
